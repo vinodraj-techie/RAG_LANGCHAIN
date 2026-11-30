@@ -225,12 +225,3 @@ Planned improvements:
 - Retrieval configuration controls
 - Advanced RAG evaluation metrics
 
-## Disclaimer
-
-This project is developed for learning and experimentation with Retrieval-Augmented Generation and agentic AI concepts.
-
-The accuracy of generated answers depends on document quality, retrieval performance, and the language model.
-
-## Author
-
-Developed as a hands-on project to understand and implement Retrieval-Augmented Generation using Python and LangChain.
