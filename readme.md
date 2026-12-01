@@ -1,95 +1,52 @@
 
-# Advanced RAG Pipeline with LangChain
+# RAG LangChain – Document Question Answering System
 
-An end-to-end Retrieval-Augmented Generation (RAG) application built using LangChain, ChromaDB, Hugging Face embeddings, and Google Gemini.
+A Retrieval-Augmented Generation (RAG) application built using Python, LangChain, ChromaDB, Hugging Face embeddings, Google Gemini, and Streamlit.
 
-The application allows users to ask questions about a collection of PDF documents. It retrieves relevant document chunks from a vector database and uses an LLM to generate context-aware answers.
+The application allows users to upload and process PDF documents, retrieve relevant information using semantic similarity search, and generate context-aware answers using a Large Language Model.
 
-A Streamlit frontend provides an interactive interface for querying the knowledge base.
+## Features
 
-## Project Overview
+- PDF document ingestion
+- Text extraction from PDF documents
+- Recursive text chunking
+- Semantic embeddings using Hugging Face
+- Persistent vector storage using ChromaDB
+- Similarity-based document retrieval
+- Context-grounded answer generation using Gemini
+- Interactive Streamlit interface
+- Source document and page attribution (to be implemented)
 
-This project demonstrates the complete RAG workflow:
+## Tech Stack
 
-1. Load PDF documents.
-2. Split documents into smaller chunks.
-3. Generate vector embeddings.
-4. Store embeddings in ChromaDB.
-5. Retrieve relevant chunks based on user queries.
-6. Construct prompts using retrieved context.
-7. Generate answers using Google Gemini.
-8. Display answers through a Streamlit interface.
-
-## Architecture
-
-```text
-                 PDF Documents
-                       |
-                       v
-                  Ingestion
-                       |
-                       v
-                    Chunking
-                       |
-                       v
-                   Embeddings
-                       |
-                       v
-                   ChromaDB
-                       |
-                       |
-User Question --------+
-       |
-       v
-   Retrieval
-       |
-       v
-Retrieved Context
-       |
-       v
-  Prompt Creation
-       |
-       v
-  Google Gemini
-       |
-       v
-  Generated Answer
-       |
-       v
- Streamlit Frontend
-```
-
-## Technologies Used
-
-| Technology | Purpose |
+| Component | Technology |
 |---|---|
-| Python | Core programming language |
-| LangChain | RAG application orchestration |
-| ChromaDB | Vector database |
-| Hugging Face | Local embedding model |
-| all-MiniLM-L6-v2 | Text embedding generation |
-| Google Gemini | LLM for answer generation |
-| PyPDF | PDF document loading |
-| Streamlit | Frontend interface |
-| Python-dotenv | Environment variable management |
+| Programming Language | Python |
+| RAG Framework | LangChain |
+| PDF Processing | PyPDF |
+| Text Splitting | RecursiveCharacterTextSplitter |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | ChromaDB |
+| LLM | Google Gemini |
+| Frontend | Streamlit |
 
 ## Project Structure
 
 ```text
-Advanced_RAG_LangChain/
+RAG_LANGCHAIN/
 │
 ├── documents/
-│   └── raw/                 # Input PDF documents
+│   └── raw/
+│       └── *.pdf
 │
 ├── storage/
-│   └── chroma_db/           # Persistent vector database
+│   └── chroma_db/
 │
 ├── src/
-│   ├── __init__.py
 │   ├── config.py
 │   ├── ingestion.py
 │   ├── chunking.py
-│   ├── embeddings.py
+│   ├── embedding.py
 │   ├── vector_store.py
 │   ├── retrieval.py
 │   ├── prompt.py
@@ -97,31 +54,47 @@ Advanced_RAG_LangChain/
 │   └── main.py
 │
 ├── tests/
-│   ├── test_ingestion.py
-│   ├── test_chunking.py
-│   ├── test_embeddings.py
-│   ├── test_retrieval.py
-│   ├── test_llm.py
-│   └── test_similarity_scores.py
+│   └── test_retrieval_eval.py
 │
 ├── app.py
+├── ingest.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-└── README.md
+└── readme.md
 ```
+
+## How the RAG Pipeline Works
+
+1. Document Ingestion:
+   PDF files are loaded and their text is extracted.
+
+2. Text Chunking:
+   Extracted text is divided into smaller chunks using RecursiveCharacterTextSplitter.
+
+3. Embedding Generation:
+   Each chunk is converted into a numerical vector using a Hugging Face embedding model.
+
+4. Vector Storage:
+   Generated embeddings and their associated text are stored in ChromaDB.
+
+5. Retrieval:
+   When a user submits a question, the system searches for semantically similar document chunks.
+
+6. Answer Generation:
+   Retrieved context is passed to Google Gemini to generate an answer.
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/Advanced_RAG_LangChain.git
+git clone https://github.com/vinodraj-techie/RAG_LANGCHAIN.git
 
-cd Advanced_RAG_LangChain
+cd RAG_LANGCHAIN
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
 ```bash
 python -m venv .venv
@@ -129,30 +102,25 @@ python -m venv .venv
 
 Activate it on Windows:
 
-```powershell
+```bash
 .venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure Environment Variables
 
 Create a `.env` file in the project root.
 
-Add your Google Gemini API credentials:
+Copy the contents of `.env.example` into `.env`.
 
-```env
-GOOGLE_API_KEY=your_google_api_key
-GOOGLE_MODEL=your_available_gemini_model
-```
+Add your Google Gemini API key and a currently supported Gemini model name.
 
-Never commit your actual `.env` file or expose your API key.
-
-### 5. Add PDF documents
+### 5. Add PDF Documents
 
 Place your PDF documents inside:
 
@@ -160,68 +128,68 @@ Place your PDF documents inside:
 documents/raw/
 ```
 
-### 6. Build the vector database
+### 6. Run Document Ingestion
 
-Run the ingestion, chunking, embedding, and vector storage stages using the corresponding project modules.
+Execute:
 
-Ensure that your ChromaDB collection is populated before starting the application.
+```bash
+python ingest.py
+```
 
-### 7. Run the Streamlit application
+This will:
+
+- Load PDF documents.
+- Extract text from pages.
+- Split documents into chunks.
+- Generate embeddings.
+- Store the chunks in ChromaDB.
+
+### 7. Launch the Application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in your terminal, usually:
+Open the local URL displayed in your terminal.
+
+## Configuration
+
+The main configuration settings are available in:
 
 ```text
-http://localhost:8501
+src/config.py
 ```
 
-## RAG Configuration
+You can configure:
 
-The current project uses the following configuration:
+- Chunk size
+- Chunk overlap
+- Number of retrieved documents
+- Embedding model
+- ChromaDB storage location
+- Gemini model
 
-| Parameter | Value |
-|---|---|
-| Chunk Size | 500 |
-| Chunk Overlap | 100 |
-| Top K Retrieval | 3 |
-| Embedding Model | all-MiniLM-L6-v2 |
-| Vector Database | ChromaDB |
-| LLM Provider | Google Gemini |
+## Current Limitations
 
-## Current Features
+- Retrieval currently relies on semantic similarity search.
+- Retrieval quality depends on document quality and chunking strategy.
+- Answer quality depends on the relevance of retrieved context.
+- The evaluation pipeline and advanced retrieval improvements are being developed.
 
-- PDF document ingestion
-- Recursive text splitting
-- Local embedding generation
-- Persistent vector storage
-- Semantic similarity search
-- Context-based prompt generation
-- LLM-powered question answering
-- Interactive Streamlit frontend
+## Future Improvements
 
-## Learning Roadmap
-
-Planned improvements:
-
-- Similarity score analysis
-- Maximum Marginal Relevance (MMR)
-- Metadata filtering
-- Query rewriting
-- Document reranking
-- Context compression
-- Retrieval evaluation
-- Answer quality evaluation
-- Conversational RAG
-- Agentic RAG using LangGraph
-
-## Future Enhancements
-
-- Multiple document upload through Streamlit
+- Relevance-score filtering
 - Source citations with document names and page numbers
 - Chat history and conversational memory
 - Retrieval configuration controls
 - Advanced RAG evaluation metrics
 
+## Disclaimer
+
+This project is developed for learning and experimentation with Retrieval-Augmented Generation and agentic AI concepts.
+
+The accuracy of generated answers depends on document quality, retrieval performance, and the language model.
+
+## Author
+
+Developed as a hands-on project to understand and implement Retrieval-Augmented Generation using Python and LangChain.

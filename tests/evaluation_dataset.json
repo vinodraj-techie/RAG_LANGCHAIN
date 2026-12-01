@@ -1,0 +1,146 @@
+
+{
+  "k": 3,
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What was NovaMart's total revenue during 2024 and 2025?",
+      "expected_sources": [
+        "NovaMart_Sales_Performance_and_Revenue_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q02",
+      "question": "Which product categories generated the highest revenue?",
+      "expected_sources": [
+        "NovaMart_Sales_Performance_and_Revenue_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q03",
+      "question": "Which regions contributed the most to NovaMart's sales?",
+      "expected_sources": [
+        "NovaMart_Sales_Performance_and_Revenue_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q04",
+      "question": "How did monthly revenue change between 2024 and 2025?",
+      "expected_sources": [
+        "NovaMart_Sales_Performance_and_Revenue_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q05",
+      "question": "Which products had the highest sales volume?",
+      "expected_sources": [
+        "NovaMart_Sales_Performance_and_Revenue_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q06",
+      "question": "Which customer segments contributed the most to NovaMart's revenue?",
+      "expected_sources": [
+        "NovaMart_Customer_Behaviour_Retention_and_Churn_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q07",
+      "question": "What customer purchasing patterns were observed during 2024 and 2025?",
+      "expected_sources": [
+        "NovaMart_Customer_Behaviour_Retention_and_Churn_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q08",
+      "question": "What factors were associated with customer churn?",
+      "expected_sources": [
+        "NovaMart_Customer_Behaviour_Retention_and_Churn_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q09",
+      "question": "What was NovaMart's customer retention performance?",
+      "expected_sources": [
+        "NovaMart_Customer_Behaviour_Retention_and_Churn_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q10",
+      "question": "Which customer segments had the highest repeat purchase rate?",
+      "expected_sources": [
+        "NovaMart_Customer_Behaviour_Retention_and_Churn_Analysis_2024_2025.pdf"
+      ]
+    },
+    {
+      "id": "Q11",
+      "question": "Which digital marketing campaigns generated the highest return on investment?",
+      "expected_sources": [
+        "NovaMart_Digital_Marketing_Campaign_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q12",
+      "question": "Which marketing channels generated the most conversions?",
+      "expected_sources": [
+        "NovaMart_Digital_Marketing_Campaign_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q13",
+      "question": "How did campaign performance vary across different marketing channels?",
+      "expected_sources": [
+        "NovaMart_Digital_Marketing_Campaign_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q14",
+      "question": "Which campaigns had the highest customer acquisition cost?",
+      "expected_sources": [
+        "NovaMart_Digital_Marketing_Campaign_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q15",
+      "question": "What was the relationship between marketing expenditure and campaign revenue?",
+      "expected_sources": [
+        "NovaMart_Digital_Marketing_Campaign_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q16",
+      "question": "Which products experienced frequent stockouts?",
+      "expected_sources": [
+        "NovaMart_Inventory_Management_and_Supply_Chain_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q17",
+      "question": "Which products had excess inventory compared with their demand?",
+      "expected_sources": [
+        "NovaMart_Inventory_Management_and_Supply_Chain_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q18",
+      "question": "What factors contributed to delays in inventory replenishment?",
+      "expected_sources": [
+        "NovaMart_Inventory_Management_and_Supply_Chain_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q19",
+      "question": "How did supply chain performance affect product availability?",
+      "expected_sources": [
+        "NovaMart_Inventory_Management_and_Supply_Chain_Performance_Analysis.pdf"
+      ]
+    },
+    {
+      "id": "Q20",
+      "question": "What recommendations could improve NovaMart's inventory management and supply chain efficiency?",
+      "expected_sources": [
+        "NovaMart_Inventory_Management_and_Supply_Chain_Performance_Analysis.pdf"
+      ]
+    }
+  ]
+}

@@ -4,72 +4,133 @@ import streamlit as st
 from src.main import initialize_rag, answer_question
 
 
-# Page configuration
+# ---------------- PAGE CONFIGURATION ----------------
+
 st.set_page_config(
     page_title="Advanced RAG Assistant",
-    page_icon="🤖",
-    layout="wide"
+    page_icon="📚",
+    layout="centered"
 )
 
-# Application title
-st.title("🤖 Advanced RAG Assistant")
+st.title("📚 Advanced RAG Assistant")
+st.caption("Ask questions based on your uploaded knowledge base.")
 
-st.write(
-    "Ask questions about your uploaded knowledge base. "
-    "Answers are generated using retrieved document context."
-)
 
-# Initialize RAG only once per Streamlit session
+# ---------------- RAG INITIALIZATION ----------------
+
 @st.cache_resource
-def load_rag():
+def get_rag_components():
+    """Load RAG components once and reuse them across Streamlit reruns."""
     return initialize_rag()
 
 
-try:
-    vector_store, llm = load_rag()
-    st.success("RAG system connected successfully!")
+# ---------------- SESSION STATE ----------------
 
-except Exception as e:
-    st.error(f"Failed to initialize RAG: {e}")
-    st.stop()
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 
-# User question
-question = st.chat_input("Ask something about your documents...")
+# ---------------- HELPER FUNCTIONS ----------------
+
+def display_sources(sources):
+    if not sources:
+        return
+
+    with st.expander("📄 View sources"):
+        for source in sources:
+            if isinstance(source, dict):
+                filename = source.get("filename", "Unknown")
+                page = source.get("page")
+
+                if page is not None:
+                    st.markdown(f"- **{filename}** — Page {page}")
+                else:
+                    st.markdown(f"- **{filename}**")
+            else:
+                st.markdown(f"- {source}")
+
+
+def display_message(message):
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+        if message["role"] == "assistant":
+            display_sources(message.get("sources", []))
+
+
+# ---------------- SIDEBAR ----------------
+
+with st.sidebar:
+    st.header("Chat Controls")
+
+    st.write(f"Messages: {len(st.session_state.messages)}")
+
+    if st.button("Clear Chat", use_container_width=True):
+        st.session_state.messages = []
+        st.rerun()
+
+    st.divider()
+    st.caption("Your conversation is stored for this Streamlit session.")
+
+
+# ---------------- DISPLAY CHAT HISTORY ----------------
+
+for message in st.session_state.messages:
+    display_message(message)
+
+
+# ---------------- USER INPUT ----------------
+
+question = st.chat_input("Ask a question about your documents...")
+
 
 if question:
 
-    # Display user question
-    with st.chat_message("user"):
-        st.write(question)
+    # Save and display user's question
+    user_message = {
+        "role": "user",
+        "content": question
+    }
 
-    # Generate answer
+    st.session_state.messages.append(user_message)
+    display_message(user_message)
+
+    # Generate assistant response
     with st.chat_message("assistant"):
 
-        with st.spinner("Searching documents and generating answer..."):
+        try:
+            with st.spinner("Initializing RAG system..."):
+                vector_store, llm = get_rag_components()
 
-            try:
-                answer = answer_question(
+            with st.spinner("Searching documents and generating answer..."):
+
+                # Pass all three required arguments
+                response = answer_question(
                     vector_store,
                     llm,
                     question
                 )
 
-                st.markdown(answer)
+            assistant_message = {
+                "role": "assistant",
+                "content": response.get(
+                    "answer",
+                    "No answer generated."
+                ),
+                "sources": response.get("sources", [])
+            }
 
-            except Exception as e:
-                st.error(f"Error: {e}")
+        except Exception as error:
+            assistant_message = {
+                "role": "assistant",
+                "content": f"Something went wrong: {error}",
+                "sources": [],
+                "is_error": True
+            }
 
+        # Display answer and citations
+        st.markdown(assistant_message["content"])
+        display_sources(assistant_message.get("sources", []))
 
-# Sidebar
-with st.sidebar:
-    st.header("RAG Information")
-
-    st.write("**Vector Database:** ChromaDB")
-    st.write("**Embedding Model:** all-MiniLM-L6-v2")
-    st.write("**LLM:** Google Gemini")
-    st.write("**Retrieval:** Similarity Search")
-
-    st.divider()
-
-    st.caption("Advanced RAG Learning Project")
+    # Save assistant response
+    st.session_state.messages.append(assistant_message)

@@ -11,3 +11,5 @@ chromadb
 pypdf
 python-dotenv
 streamlit
+rank-bm25
+sentence-transformers
